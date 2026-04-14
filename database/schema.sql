@@ -1,0 +1,49 @@
+CREATE TABLE users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  created_at DATETIME NULL,
+  updated_at DATETIME NULL
+);
+
+CREATE TABLE cafe (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(150) NOT NULL,
+  alamat TEXT NOT NULL,
+  fasilitas TEXT NOT NULL,
+  harga DOUBLE NOT NULL,
+  rating DOUBLE NOT NULL,
+  created_at DATETIME NULL,
+  updated_at DATETIME NULL
+);
+
+CREATE TABLE kriteria (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nama_kriteria VARCHAR(150) NOT NULL,
+  tipe ENUM('benefit','cost') NOT NULL,
+  prioritas_roc INT NOT NULL,
+  bobot DOUBLE DEFAULT 0,
+  created_at DATETIME NULL,
+  updated_at DATETIME NULL
+);
+
+CREATE TABLE penilaian (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  cafe_id INT UNSIGNED NOT NULL,
+  kriteria_id INT UNSIGNED NOT NULL,
+  nilai DOUBLE NOT NULL,
+  created_at DATETIME NULL,
+  updated_at DATETIME NULL,
+  CONSTRAINT fk_penilaian_cafe FOREIGN KEY (cafe_id) REFERENCES cafe(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT fk_penilaian_kriteria FOREIGN KEY (kriteria_id) REFERENCES kriteria(id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE hasil (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  cafe_id INT UNSIGNED NOT NULL,
+  nilai_akhir DOUBLE NOT NULL,
+  ranking INT NOT NULL,
+  created_at DATETIME NULL,
+  updated_at DATETIME NULL,
+  CONSTRAINT fk_hasil_cafe FOREIGN KEY (cafe_id) REFERENCES cafe(id) ON DELETE CASCADE ON UPDATE CASCADE
+);
