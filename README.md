@@ -48,8 +48,9 @@ Aplikasi web SPK untuk merekomendasikan café terbaik di Kota Selong berdasarkan
    ```
 4. Jalankan server:
    ```bash
-   php spark serve
+   npm run dev
    ```
+   Script ini akan menjalankan `php spark serve` jika dependensi CodeIgniter sudah tersedia. Jika `vendor/` belum ada, script tetap menyalakan server bantuan yang menampilkan panduan setup lokal.
 5. Login admin:
    - username: `admin`
    - password: `admin123`
