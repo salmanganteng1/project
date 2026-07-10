@@ -1,0 +1,10 @@
+{
+  "name": "spk-cafe-selong-smart-roc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplikasi SPK pemilihan cafe di Kota Selong menggunakan SMART dan ROC berbasis CodeIgniter 4.",
+  "scripts": {
+    "dev": "php scripts/dev.php",
+    "lint:php": "find app public -name '*.php' -print0 | xargs -0 -n1 php -l"
+  }
+}
